@@ -1,0 +1,24 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Shop Index
+{% endblock %}
+
+{% block content %}
+    <h1>{{ title|upper }}</h1>
+    <p> Товаров всего: {{ products|length }} </p>
+
+    <ul>
+        {% for product in products %}
+            <li>
+                {{ product.name|title }} - {{ product.price }} руб.
+                {% if product.in_stock %}
+                    В наличии
+                {% else %}
+                    Нет в наличии
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}
