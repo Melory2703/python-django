@@ -1,0 +1,25 @@
+{% extends 'shopapp/base.html' %}
+
+{% block title %}
+    Products list
+{% endblock %}
+
+{% block content %}
+    <h1>Products:</h1>
+    {% if products %}
+        <div>
+            {% for product in products %}
+            <div>
+                <p>Name: {{ product.name }}</p>
+                <p>Description: {{ product.description }}</p>
+                <p>Price: {{ product.price }}</p>
+                <p>Quantity: {{ product.quantity }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h3>No products yet</h3>
+    {% endif %}
+{% endblock %}
+
+
