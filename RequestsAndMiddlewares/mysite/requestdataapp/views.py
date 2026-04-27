@@ -1,7 +1,10 @@
 from django.core.files.storage import FileSystemStorage
 from django.http import HttpRequest, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import render
+from django.conf import settings
+import os
 
+ALLOWED_MIME_TYPES = ['image/jpeg', 'application/pdf']
 
 def process_get_view(request: HttpRequest) -> HttpResponse:
     a = request.GET.get("a", "")
@@ -20,15 +23,21 @@ def user_form(request: HttpRequest) -> HttpResponse:
 
 
 def handle_file_upload(request: HttpRequest) -> HttpResponse:
-    if request.method == "POST" and request.FILES.get("myfile"):
-        myfile = request.FILES["myfile"]
-        max_size = 1024 * 1024
+    if request.method == "POST":
+        file = request.FILES.get("myfile")
+        if not file:
+            return HttpResponseBadRequest("Файл не выбран.")
 
-        if myfile.size > max_size:
-            return HttpResponseBadRequest("The file size exceeds 1 Mb!")
+        max_size_bytes = settings.MAX_FILE_SIZE_MB * 1024 * 1024
+        if file.size > max_size_bytes:
+            return HttpResponseBadRequest("Превышен допустимый размер файла (1 МБ).")
 
-        fs = FileSystemStorage()
-        filename = fs.save(myfile.name, myfile)
+        if file.content_type not in ALLOWED_MIME_TYPES:
+            return HttpResponseBadRequest("Недопустимый тип файла.")
+
+        location = os.path.join(settings.MEDIA_ROOT, 'requestdataapp/files')
+        fs = FileSystemStorage(location=location)
+        filename = fs.save(fs.get_valid_name(file.name), file)
         print("saved file", filename)
 
     return render(request, "requestdataapp/file-upload.html")
