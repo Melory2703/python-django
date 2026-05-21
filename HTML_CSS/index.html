@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="style.css">
+        <script>
+            document.addEventListener("DOMContentLoaded", function(){
+                var container = document.querySelector('.popup-container')
+                var popupButtons = document.querySelectorAll('.open-popup');
+                for (let i = 0; i < popupButtons.length; i++) {
+                    popupButtons[i].addEventListener('click', function(){
+                        container.style.display = 'flex';
+                    });
+                }
+            container.addEventListener('click', function(event){
+                if(event.target == container) {
+                    container.style.display = 'none';
+                }
+            });
+            });
+        </script>
+    </head>
+    <body>
+        <div class="popup-container">
+            <form class="popup">
+                <div class="form-data">
+                    <input type="text" placeholder="Введите ваше имя">
+                    <input type="email" placeholder="Введите ваш Email">
+                </div>
+                <div><button class="light-button">Отправить</button></div>
+            </form>
+        </div>
+        <header>
+            <div class="fixed-container">
+                <div>
+                    <a href="#">Услуги</a>
+                    <a href="#">Портфолио</a>
+                    <a href="#">Стоимость</a>
+                </div>
+                <div>
+                    <span class="header-phone">+7 (499) 995-55-77</span>
+                    <button class="light-button open-popup">Заказать звонок</button>
+                </div>
+            </div>
+        </header>
+        <section class="first-block">
+            <div class="fixed-container">
+                <h1>Дмитрий Алексеев</h1>
+                <p>Frontend-разработчик и веб-верстальщик</p>
+                <button class="dark-button open-popup">Узнать больше</button>
+            </div>
+        </section>
+        <section>
+            <div class="fixed-container">
+                <h2>Что я делаю</h2>
+                <div class="services">
+                    <div>
+                        <img src="img/1.png" alt="">
+                        Вёрстка лэндинг-страниц и сайтов любой сложности</div>
+                    <div>
+                        <img src="img/2.png" alt="">
+                        Адаптивная вёрстка под все браузеры и устройства</div>
+                    <div>
+                        <img src="img/3.png" alt="">
+                        Frontend-разработка и программирование</div>
+                    <div>
+                        <img src="img/4.png" alt="">
+                        Исправление и доработка существующей вёрстки</div>
+                </div>
+                <button class="light-button open-popup">Узнать стоимость</button>
+            </div>
+        </section>
+        <section>
+            <div class="fixed-container">
+                <h2>Примеры работ</h2>
+                <div class="types-works">
+                    <div>
+                        <img src="img/e1.png" alt="">
+                        Сайт психолога Веры Антоновой</div>
+                    <div>
+                        <img src="img/e2.png" alt="">
+                        Сайт магазина детской одежды</div>
+                    <div>
+                        <img src="img/e3.png" alt="">
+                        Сайт магазина «Рыболов»</div>
+                </div>
+                <button class="light-button open-popup">Заказать проект</button>
+            </div>
+        </section>
+        <section class="price-info">
+            <div class="fixed-container">
+                <h2>Адаптивная вёрстка под все устройства и браузеры<br>от 1000 р. всего за 4 часа.*</h2>
+                <p>* Срок и стоимость могут отличаться от заявленных и рассчитываются индивидуально, в зависимости от сложности задач.</p>
+            </div>
+        </section>
+        <footer>
+            <div class="fixed-container footer-content">
+                <div class="footer-nav">
+                    <a href="#">Услуги</a>
+                    <a href="#">Портфолио</a>
+                    <a href="#">Стоимость</a>
+                </div>
+                <div class="footer-contacts">
+                    <p><a href="mailto:dmitry@alekseev.com">dmitry@alekseev.com</a></p>
+                    <p>+7 (499) 995-55-77</p>
+                </div>
+                <div class="footer-social">
+                    <button class="light-button open-popup">Заказать звонок</button>
+                    <div class="social-icons">
+                        <a href="#"><img src="img/fb.png" alt="fb"></a>
+                        <a href="#"><img src="img/vk.png" alt="vk"></a>
+                        <a href="#"><img src="img/you.png" alt="yt"></a>
+                        <a href="#"><img src="img/telegram.png" alt="tg"></a>
+                        <a href="#"><img src="img/inst.png" alt="inst"></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
