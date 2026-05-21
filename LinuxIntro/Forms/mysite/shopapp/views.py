@@ -35,20 +35,15 @@ def products_list(request: HttpRequest):
     return render(request, 'shopapp/products-list.html', context=context)
 
 
-def create_product(request:HttpRequest) -> HttpResponse:
+def create_product(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
-        form = ProductForm(request.POST)
+        form = ProductForm(request.POST, request=request)
         if form.is_valid():
-            # Product.objects.create(**form.cleaned_data)
             form.save()
-            url = reverse("shopapp:products_list")
-            return redirect(url)
+            return redirect(reverse("shopapp:products_list"))
     else:
-        form = ProductForm()
-    context = {
-        "form": form,
-    }
-    return render(request, "shopapp/create-product.html", context=context)
+        form = ProductForm(request=request) # И сюда тоже
+    return render(request, "shopapp/create-product.html", {"form": form})
 
 
 def orders_list(request: HttpRequest):
@@ -60,14 +55,11 @@ def orders_list(request: HttpRequest):
 
 def create_order(request: HttpRequest) -> HttpResponse:
     if request.method == "POST":
-        form = OrderForm(request.POST)
+        # ПЕРЕДАЕМ request=request
+        form = OrderForm(request.POST, request=request)
         if form.is_valid():
             form.save()
-            url = reverse("shopapp:orders_list")
-            return redirect(url)
+            return redirect(reverse("shopapp:orders_list"))
     else:
-        form = OrderForm()
-    context = {
-        "form": form,
-    }
-    return render(request, "shopapp/create-order.html", context=context)
+        form = OrderForm(request=request) # И сюда тоже
+    return render(request, "shopapp/create-order.html", {"form": form})

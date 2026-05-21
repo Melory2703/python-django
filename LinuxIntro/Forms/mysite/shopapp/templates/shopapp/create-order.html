@@ -4,11 +4,19 @@
     Create order
 {% endblock %}
 
+{% block extra_head %}
+    {# Подключаем CSS стили формы (Select2) #}
+    {{ form.media.css }}
+{% endblock %}
+
 {% block body %}
     <h1>Create a new order</h1>
     <div>
         <form method="post">
             {% csrf_token %}
+
+            {# form.media выведет <script> и <link> теги для Select2 #}
+            {{ form.media.js }}
 
             {{ form.as_p }}
 
@@ -19,7 +27,6 @@
     </div>
 
     <div>
-        <a href="{% url 'shopapp:orders_list' %}"
-        >Back to orders list</a>
+        <a href="{% url 'shopapp:orders_list' %}">Back to orders list</a>
     </div>
-{% endblock %}
+{% endblock body %}
