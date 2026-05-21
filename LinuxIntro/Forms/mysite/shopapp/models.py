@@ -15,11 +15,7 @@ class Product(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     archived = models.BooleanField(default=False)
 
-    # @property
-    # def description_short(self):
-    #     if len(self.description) < 50:
-    #         return self.description
-    #     return self.description[:48] + "..."
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True)
 
     def __str__(self):
         return f"Product(pk={self.pk}, name={self.name!r})"
@@ -31,3 +27,5 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.PROTECT)
     products = models.ManyToManyField(Product, related_name="orders")
+
+    created_by = models.ForeignKey(User, on_delete=models.PROTECT, related_name="created_orders", null=True, blank=True)
