@@ -1,6 +1,6 @@
 from django.core.management import BaseCommand
 
-from shopapp.models import Product
+from LinuxIntro.CBV.mysite.shopapp.models import Product
 
 class Command(BaseCommand):
     """
