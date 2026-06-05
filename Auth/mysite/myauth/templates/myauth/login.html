@@ -6,7 +6,7 @@
 
 {% block body %}
 
-  <form action="{% url 'myauth:logout' %}" method="post">
+  <form method="post">
     {% csrf_token %}
 
     {{ form.as_p }}
