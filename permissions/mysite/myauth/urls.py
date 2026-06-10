@@ -2,12 +2,13 @@ from django.contrib.auth.views import LoginView
 from django.urls import path
 
 from .views import MyLogoutPage, get_cookie_view, set_cookie_view, set_session_view, \
-    get_session_view, AboutMeView
+    get_session_view, AboutMeView, RegisterView
 
 app_name = "myauth"
 
 urlpatterns = [
     path("about-me/", AboutMeView.as_view(), name="about-me"),
+    path("register/", RegisterView.as_view(), name="register"),
     path("login/",
          LoginView.as_view(
              template_name='myauth/login.html',
