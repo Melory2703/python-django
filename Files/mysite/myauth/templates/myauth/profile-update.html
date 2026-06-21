@@ -1,0 +1,31 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Update Profile: {{ object.user.username }}
+{% endblock %}
+
+{% block body %}
+  <h1>Update Profile for {{ object.user.username }}</h1>
+
+  <div class="form-container">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {# Вывод полей формы #}
+      {{ form.as_p }}
+
+      <div style="margin-top: 20px;">
+        <button type="submit">Save changes</button>
+        <span style="margin-left: 10px;">
+          or <a href="{% url 'myauth:profile-detail' object.user.pk %}">Cancel</a>
+        </span>
+      </div>
+    </form>
+  </div>
+
+  <hr>
+
+  <p>
+    <a href="{% url 'myauth:profile-detail' object.user.pk %}">← Back to Profile</a>
+  </p>
+{% endblock %}

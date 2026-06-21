@@ -1,0 +1,27 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Users List
+{% endblock %}
+
+{% block body %}
+  <h1>Users List</h1>
+
+  <p>Список всех зарегистрированных пользователей системы:</p>
+
+  <ul>
+    {% for u in users %}
+      <li>
+        <a href="{% url 'myauth:profile-detail' u.pk %}">{{ u.username }}</a>
+        {% if u.first_name or u.last_name %}
+          — {{ u.first_name }} {{ u.last_name }}
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No users found.</li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+  <p><a href="{% url 'myauth:about-me' %}">← Back to My Profile</a></p>
+{% endblock %}
