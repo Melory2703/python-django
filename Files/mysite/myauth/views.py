@@ -7,9 +7,12 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.urls import reverse, reverse_lazy
 from django.views import View
-from django.views.generic import TemplateView, CreateView
+from django.views.generic import TemplateView, CreateView, DetailView, ListView, UpdateView
 from django.contrib.auth.views import LogoutView
+from django.contrib.auth.models import User
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
+from .forms import ProfileUpdateForm
 from .models import Profile
 
 
@@ -22,8 +25,67 @@ class LoggingMixin:
         return super().dispatch(request, *args, **kwargs)
 
 
-class AboutMeView(TemplateView):
+class AboutMeView(LoggingMixin, LoginRequiredMixin, DetailView):
     template_name = "myauth/about-me.html"
+    model = User
+
+    def get_object(self, queryset=None):
+        user = self.request.user
+        logger.info(f"Пользователь {user} зашел на страницу 'О себе'.")
+        return user
+
+
+class UsersListView(LoggingMixin, ListView):
+    template_name = "myauth/users-list.html"
+    model = User
+    context_object_name = "users"
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        logger.info(f"Пользователь {self.request.user} запросил список всех пользователей (всего: {queryset.count()}).")
+        return queryset
+
+
+class ProfileDetailView(LoggingMixin, DetailView):
+    template_name = "myauth/profile-detail.html"
+    model = User
+    context_object_name = "user_detail"
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        logger.info(
+            f"Пользователь {self.request.user} просматривает детальный профиль пользователя: {obj.username} (ID: {obj.pk})")
+        return obj
+
+
+class ProfileUpdateView(LoggingMixin, LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Profile
+    form_class = ProfileUpdateForm
+    template_name = "myauth/profile-update.html"
+
+    def get_success_url(self):
+        return reverse_lazy("myauth:profile-detail", kwargs={"pk": self.object.user.pk})
+
+    def test_func(self):
+        profile = self.get_object()
+        is_allowed = self.request.user.is_staff or self.request.user == profile.user
+
+        if not is_allowed:
+            logger.warning(
+                f"Отказ в доступе: Пользователь {self.request.user} пытался редактировать чужой профиль {profile.user}!")
+        else:
+            logger.info(f"Проверка прав пройдена для {self.request.user} на редактирование профиля {profile.user}.")
+
+        return is_allowed
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        logger.info(f"Профиль пользователя {self.object.user} успешно обновлен пользователем {self.request.user}.")
+        return response
+
+    def form_invalid(self, form):
+        logger.error(f"Ошибка при обновлении профиля {self.get_object().user}. Ошибки формы: {form.errors.as_json()}")
+        return super().form_invalid(form)
 
 
 class RegisterView(CreateView):
