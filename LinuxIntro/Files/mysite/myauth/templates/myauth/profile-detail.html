@@ -1,0 +1,38 @@
+{% extends 'myauth/base.html' %}
+
+{% block title %}
+  Profile: {{ user_detail.username }}
+{% endblock %}
+
+{% block body %}
+  <h1>Profile of {{ user_detail.username }}</h1>
+
+  <div class="profile-info">
+    <h3>Avatar</h3>
+    {% if user_detail.profile.avatar %}
+      <img src="{{ user_detail.profile.avatar.url }}" alt="Avatar" style="max-width: 200px; border-radius: 10px;">
+    {% else %}
+      <p><em>User has no avatar.</em></p>
+    {% endif %}
+
+    <h3>General Information</h3>
+    <ul>
+      <li><strong>Username:</strong> {{ user_detail.username }}</li>
+      <li><strong>Full Name:</strong> {{ user_detail.get_full_name|default:"Not provided" }}</li>
+      <li><strong>Bio:</strong> {{ user_detail.profile.bio|default:"No description yet." }}</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  {# Проверка прав для отображения ссылки #}
+  {% if user.is_staff or user == user_detail %}
+    <p>
+      <a href="{% url 'myauth:profile-update' user_detail.profile.pk %}">Edit Profile Information</a>
+    </p>
+  {% endif %}
+
+  <p>
+    <a href="{% url 'myauth:users-list' %}">← Back to Users List</a>
+  </p>
+{% endblock %}
