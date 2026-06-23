@@ -11,12 +11,32 @@ from django.views.generic import TemplateView, CreateView, DetailView, ListView,
 from django.contrib.auth.views import LogoutView
 from django.contrib.auth.models import User
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.utils.translation import gettext_lazy as _, ngettext
 
 from .forms import ProfileUpdateForm
 from .models import Profile
 
 
+
 logger = logging.getLogger(__name__)
+
+
+class HelloView(View):
+    welcome_message = _("Hello world!")
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        items_str = request.GET.get("items", 0)
+        items = int(items_str)
+        products_line = ngettext(
+            "one product",
+            "{count} products",
+            items,
+        )
+        products_line = products_line.format(count=items)
+        return HttpResponse(
+            f"<h1>{self.welcome_message}</h1>"
+            f"\n<h2>{products_line}</h2>"
+        )
 
 
 class LoggingMixin:
