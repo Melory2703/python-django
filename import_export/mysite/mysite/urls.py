@@ -22,6 +22,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('shop/', include('shopapp.urls')),
     path('myauth/', include('myauth.urls')),
+    path('blog/', include('blogapp.urls')),
 ]
 
 if settings.DEBUG:
@@ -31,4 +32,7 @@ if settings.DEBUG:
 
     urlpatterns.extend(
         static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    )
+    urlpatterns.append(
+        path('__debug__/', include('debug_toolbar.urls')),
     )
