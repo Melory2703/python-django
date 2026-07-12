@@ -4,25 +4,25 @@
     "pk": 1,
     "fields": {
       "name": "Laptop",
-      "description": "some description",
-      "price": "1999.00",
-      "discount": 0,
-      "created_at": "2022-07-24T11:20:36.181Z",
+      "description": "Портативный компьютер для работы и развлечений",
+      "price": "75000.00",
+      "discount": 10,
+      "created_at": "2026-07-01T19:50:37.744Z",
       "archived": false,
-      "preview": ""
+      "preview": "products/product_1/preview/laptop-1.jpg"
     }
   },
   {
     "model": "shopapp.product",
     "pk": 2,
     "fields": {
-      "name": "Desktop (new)",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent molestie purus libero, feugiat cursus ligula placerat sagittis. In tristique condimentum nibh, eget pulvinar justo hendrerit vitae. Cras faucibus metus quam, at congue lacus varius id. Sed dapibus quam neque, id efficitur justo cursus ac. Phasellus in felis bibendum, tincidunt quam non, scelerisque mauris. Maecenas nec bibendum diam. Aenean at vestibulum diam. Cras ac dolor placerat, feugiat libero venenatis, aliquet eros. Nam eget vehicula nisl. Nulla dolor nulla, porta non purus at, suscipit imperdiet eros. Nulla sed tellus libero. Donec tempor tortor at dui interdum luctus. Nam porta diam ut velit luctus tempor. Maecenas tristique a quam eu lobortis.\r\nPhone: +123456",
-      "price": "2399.00",
-      "discount": 15,
-      "created_at": "2022-07-24T11:20:36.181Z",
+      "name": "Desktop",
+      "description": "Мощный настольный компьютер для офиса и игр",
+      "price": "55000.00",
+      "discount": 5,
+      "created_at": "2026-07-01T19:51:01.418Z",
       "archived": false,
-      "preview": "products/product_2/preview/desktop-1.jpg"
+      "preview": "products/product_2/preview/desctop-1.jpg"
     }
   },
   {
@@ -30,51 +30,38 @@
     "pk": 3,
     "fields": {
       "name": "Smartphone",
-      "description": "",
-      "price": "987.00",
-      "discount": 10,
-      "created_at": "2022-07-24T11:20:36.181Z",
+      "description": "Смартфон с современной камерой и быстрым процессором",
+      "price": "35000.00",
+      "discount": 15,
+      "created_at": "2026-07-01T19:51:41.006Z",
       "archived": false,
-      "preview": "products/product_3/preview/smartphone-1.jpg"
+      "preview": "products/product_None/preview/смарт-1.jpg"
+    }
+  },
+  {
+    "model": "shopapp.product",
+    "pk": 4,
+    "fields": {
+      "name": "Monitor",
+      "description": "Универсальный 24\" монитор с IPS-матрицей, высоким цветовым охватом и низким временем отклика.",
+      "price": "20000.00",
+      "discount": 7,
+      "created_at": "2026-07-01T20:40:27.197Z",
+      "archived": false,
+      "preview": "products/product_None/preview/monitor.jpg"
     }
   },
   {
     "model": "shopapp.product",
     "pk": 5,
     "fields": {
-      "name": "Smartphone 1",
-      "description": "",
-      "price": "199.00",
-      "discount": 10,
-      "created_at": "2023-03-18T08:16:18.969Z",
+      "name": "Headphones",
+      "description": "Полноразмерные наушники с хорошей шумоизоляцией и сбалансированным звуком для музыки и игр.",
+      "price": "7000.00",
+      "discount": 12,
+      "created_at": "2026-07-01T21:09:40.964Z",
       "archived": false,
-      "preview": ""
-    }
-  },
-  {
-    "model": "shopapp.product",
-    "pk": 6,
-    "fields": {
-      "name": "Smartphone 2",
-      "description": "",
-      "price": "299.00",
-      "discount": 10,
-      "created_at": "2023-03-18T08:16:18.969Z",
-      "archived": false,
-      "preview": ""
-    }
-  },
-  {
-    "model": "shopapp.product",
-    "pk": 7,
-    "fields": {
-      "name": "Smartphone 3",
-      "description": "",
-      "price": "399.00",
-      "discount": 10,
-      "created_at": "2023-03-18T08:16:18.969Z",
-      "archived": false,
-      "preview": ""
+      "preview": "products/product_None/preview/Headphones.jpg"
     }
   }
 ]

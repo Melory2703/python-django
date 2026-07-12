@@ -4,28 +4,25 @@ from shopapp.models import Product
 
 
 class Command(BaseCommand):
-
     def handle(self, *args, **options):
-        self.stdout.write("Start bulk actions")
+        self.stdout.write("Start demo bulk actions")
+        info = [
+           ('Smartphone 1', 199),
+           ('Smartphone 2', 299),
+           ('Smartphone 3', 399),
 
-        # info = [
-        #     ("Smartphone 1", 199),
-        #     ("Smartphone 2", 299),
-        #     ("Smartphone 3", 399),
-        # ]
-        # products = [
-        #     Product(name=name, price=price)
-        #     for name, price in info
-        # ]
-        #
-        # result = Product.objects.bulk_create(products)
-        # for obj in result:
-        #     print(obj)
+        ]
+        products = [
+            Product(name=name, price=price)
+            for name, price in info
+        ]
 
-        result = Product.objects.filter(
-            name__contains="Smartphone",
-        ).update(discount=10)
+        result = Product.objects.bulk_create(products)
 
-        print("rows updated:", result)
+        for obj in result:
+            print(obj)
 
-        self.stdout.write("Done bulk actions")
+        result = Product.objects.filter(name__contains="Smartphone",).update(discount=10)
+        print(result)
+
+        self.stdout.write("Done")

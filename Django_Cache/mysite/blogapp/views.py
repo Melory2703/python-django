@@ -1,20 +1,39 @@
 from django.contrib.syndication.views import Feed
 from django.views.generic import ListView, DetailView
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse_lazy, reverse
 
-from .models import Article
+from .models import Author, Category, Tag, Article
 
 
-class ArticlesListView(ListView):
+class BasedView(ListView):
+    template_name = "blogapp/article_list.html"
+    context_object_name = "articles"
     queryset = (
         Article.objects
-        .filter(published_at__isnull=False)
-        .order_by("-published_at")
+        .select_related("author", "category")
+        .prefetch_related("tags")
+        .defer("content")
     )
 
 
-class ArticleDetailView(DetailView):
-    model = Article
+class ArticlesListView(ListView):
+    template_name = "blogapp/article_list.html"
+    context_object_name = "articles"
+    queryset = (
+        Article.objects
+        .filter(pub_date__isnull=False)
+        .order_by("-pub_date")
+    )
+
+
+class ArticlesDetailView(DetailView):
+    queryset = (
+        Article.objects
+        .select_related("author", "category")
+        .prefetch_related("tags")
+    )
+    template_name = "blogapp/article_detail.html"  # явно
+    context_object_name = "article"
 
 
 class LatestArticlesFeed(Feed):
@@ -25,12 +44,15 @@ class LatestArticlesFeed(Feed):
     def items(self):
         return (
             Article.objects
-            .filter(published_at__isnull=False)
-            .order_by("-published_at")[:5]
+            .filter(pub_date__isnull=False)
+            .order_by("-pub_date")[:5]
         )
 
     def item_title(self, item: Article):
         return item.title
 
     def item_description(self, item: Article):
-        return item.body[:200]
+        return item.content[:200]
+
+    # def item_link(self, item: Article):
+    #     return reverse("blogapp:article", kwargs={"pk": item.pk})

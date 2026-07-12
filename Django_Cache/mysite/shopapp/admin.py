@@ -1,13 +1,16 @@
+import traceback
+
 from django.contrib import admin
+from django.db import transaction
 from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render, redirect
 from django.urls import path
 
-from .common import save_csv_products
+from .common import save_csv_products, import_orders_from_file
 from .models import Product, Order, ProductImage
 from .admin_mixins import ExportAsCSVMixin
-from .forms import CSVImportForm
+from .forms import CSVImportForm, OrderImportForm
 
 
 class OrderInline(admin.TabularInline):
@@ -86,6 +89,7 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
             file=form.files["csv_file"].file,
             encoding=request.encoding,
         )
+
         self.message_user(request, "Data from CSV was imported")
         return redirect("..")
 
@@ -105,16 +109,15 @@ class ProductAdmin(admin.ModelAdmin, ExportAsCSVMixin):
 
 
 # class ProductInline(admin.TabularInline):
+
 class ProductInline(admin.StackedInline):
     model = Order.products.through
 
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-
-    inlines = [
-        ProductInline,
-    ]
+    change_list_template = "shopapp/orders_changelist.html"
+    inlines = [ProductInline]
     list_display = "delivery_address", "promocode", "created_at", "user_verbose"
 
     def get_queryset(self, request):
@@ -122,3 +125,39 @@ class OrderAdmin(admin.ModelAdmin):
 
     def user_verbose(self, obj: Order) -> str:
         return obj.user.first_name or obj.user.username
+
+    def import_csv(self, request: HttpRequest) -> HttpResponse:
+        if request.method == "GET":
+            form = OrderImportForm()
+            context = {"form": form}
+            return render(request, "admin/csv_form.html", context)
+
+        form = OrderImportForm(request.POST, request.FILES)
+        if not form.is_valid():
+            context = {"form": form}
+            return render(request, "admin/csv_form.html", context, status=400)
+
+        try:
+            with transaction.atomic():
+                orders = import_orders_from_file(
+                    uploaded_file=form.cleaned_data["file"],
+                    encoding=request.encoding or "utf-8",
+                )
+        except Exception as exc:
+            traceback.print_exc()
+            form.add_error(None, f"Ошибка импорта: {exc}")
+            return render(request, "admin/csv_form.html", {"form": form}, status=400)
+
+        self.message_user(request, f"Импортировано заказов: {len(orders)}")
+        return redirect("..")
+
+    def get_urls(self):
+        urls = super().get_urls()
+        new_urls = [
+            path(
+                "import-orders/",
+                self.import_csv,
+                name="import_orders",
+            ),
+        ]
+        return new_urls + urls

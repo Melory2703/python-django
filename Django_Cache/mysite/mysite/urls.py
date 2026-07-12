@@ -27,12 +27,7 @@ urlpatterns = [
     path('myauth/', include('myauth.urls')),
     path('blog/', include('blogapp.urls')),
 
-    path(
-        "sitemap.xml",
-        sitemap,
-        {"sitemaps": sitemaps},
-        name="django.contrib.sitemaps.views.sitemap",
-    )
+    path('sitemap.xml', sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views"),
 ]
 
 if settings.DEBUG:
@@ -43,7 +38,6 @@ if settings.DEBUG:
     urlpatterns.extend(
         static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
     )
-
     urlpatterns.append(
         path('__debug__/', include('debug_toolbar.urls')),
     )
