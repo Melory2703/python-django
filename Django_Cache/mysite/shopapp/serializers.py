@@ -1,6 +1,5 @@
 from rest_framework import serializers
-
-from .models import Product
+from .models import Product, Order
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -15,4 +14,19 @@ class ProductSerializer(serializers.ModelSerializer):
             "created_at",
             "archived",
             "preview",
+        )
+
+
+class OrderSerializer(serializers.ModelSerializer):
+    products = ProductSerializer(many=True, read_only=True)
+    user = serializers.StringRelatedField()
+    class Meta:
+        model = Order
+        fields = (
+            "pk",
+            "delivery_address",
+            "promocode",
+            "created_at",
+            "user",
+            "products",
         )
