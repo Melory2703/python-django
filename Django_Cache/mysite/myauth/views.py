@@ -4,8 +4,9 @@ from django.contrib.auth.decorators import login_required, permission_required, 
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.views import LogoutView
 from django.http import HttpRequest, HttpResponse
-from django.contrib.auth import authenticate, login
-from django.urls import reverse_lazy
+from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import redirect
+from django.urls import reverse_lazy, reverse
 from django.views import View
 from django.http.response import JsonResponse
 from django.views.generic import TemplateView, CreateView
@@ -37,8 +38,10 @@ class RegisterView(CreateView):
         return response
 
 
-class MyLogoutView(LogoutView):
-    next_page = reverse_lazy("myauth:login")
+class MyLogoutView(View):
+    def get(self, request: HttpRequest):
+        logout(request)
+        return redirect('myauth:login')
 
 
 @user_passes_test(lambda u: u.is_superuser)
