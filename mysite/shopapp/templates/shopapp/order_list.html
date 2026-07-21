@@ -1,0 +1,72 @@
+{% extends 'shopapp/base.html' %}
+{% load cache %}
+
+{% block title %}
+  {% if owner %}
+    Заказы пользователя {{ owner.first_name|default:owner.username }}
+  {% else %}
+    Orders list
+  {% endif %}
+{% endblock %}
+
+{% block body %}
+
+  {% if owner %}
+    {% if object_list %}
+      <h1>Пользователь {% firstof owner.first_name owner.username %} выполнил следующие заказы:</h1>
+    {% else %}
+      <h1>У пользователя {% firstof owner.first_name owner.username %} ещё нет заказов.</h1>
+    {% endif %}
+  {% else %}
+    <h1>Orders:</h1>
+  {% endif %}
+
+  {% if object_list %}
+
+    {% if owner %}
+      {% cache 100 user_orders owner.pk %}
+        <div>
+          {% for order in object_list %}
+            <div>
+              <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">Details #{{ order.pk }}</a></p>
+              <p>Order by {% firstof order.user.first_name order.user.username %}</p>
+              <p>Promocode: <code>{{ order.promocode }}</code></p>
+              <p>Delivery address: {{ order.delivery_address }}</p>
+              <div>
+                Product in order:
+                <ul>
+                  {% for product in order.products.all %}
+                    <li>{{ product.name }} for ${{ product.price }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endcache %}
+    {% else %}
+      <div>
+        {% for order in object_list %}
+          <div>
+            <p><a href="{% url 'shopapp:order_details' pk=order.pk %}">Details #{{ order.pk }}</a></p>
+            <p>Order by {% firstof order.user.first_name order.user.username %}</p>
+            <p>Promocode: <code>{{ order.promocode }}</code></p>
+            <p>Delivery address: {{ order.delivery_address }}</p>
+            <div>
+              Product in order:
+              <ul>
+                {% for product in order.products.all %}
+                  <li>{{ product.name }} for ${{ product.price }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  {% elif not owner %}
+    <h3>No orders yet</h3>
+  {% endif %}
+
+{% endblock %}

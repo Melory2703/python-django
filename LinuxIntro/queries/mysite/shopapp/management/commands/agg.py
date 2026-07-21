@@ -1,8 +1,7 @@
-from django.contrib.auth.models import User
 from django.core.management import BaseCommand
-from django.db.models import Avg, Max, Min, Count, Sum
+from django.db.models import Count, Sum
 
-from shopapp.models import Product, Order
+from shopapp.models import Order
 
 
 class Command(BaseCommand):

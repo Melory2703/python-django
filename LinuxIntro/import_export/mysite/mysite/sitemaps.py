@@ -1,4 +1,4 @@
-from blogapp.sitemap import BlogSitemap
+from blogapp import BlogSitemap
 from shopapp.sitemap import ShopSitemap
 
 
