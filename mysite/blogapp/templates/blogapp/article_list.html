@@ -1,0 +1,25 @@
+{% extends 'blogapp/base.html' %}
+
+{% block title %}
+  Articles list
+{% endblock %}
+
+{% block body %}
+  <h1>Articles</h1>
+  {% if articles %}
+    <div>
+      {% for article in articles %}
+        <div>
+          <p>
+            <a href="{% url 'blogapp:article' pk=article.pk %}">{{ article.title }}</a>
+          </p>
+          <p>Published: {{ article.pub_date|date:"d M Y, H:i" }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <h3>No articles yet</h3>
+  {% endif %}
+
+{% endblock %}
